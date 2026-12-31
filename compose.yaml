@@ -1,0 +1,13 @@
+# MySQL cho môi trường phát triển. Mật khẩu root lấy từ DB_PASSWORD trong .env
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:?Hãy đặt DB_PASSWORD trong .env}
+    ports:
+      - "127.0.0.1:${DB_PORT:-3306}:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+
+volumes:
+  mysql-data:
